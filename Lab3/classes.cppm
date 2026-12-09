@@ -10,6 +10,11 @@ struct Node
     Node(T data, Node* next, Node* prev) : _data(data), _next(next), _prev(prev) {};
 };
 
+export struct stats {
+    size_t comparison_count = 0;
+    size_t copy_count = 0;
+};
+
 export template <typename T>
 class LinkedList
 {
@@ -275,6 +280,8 @@ public:
         std::swap(_head, _tail);
         return *this;
     }
+
+    stats insertion_sort();
 };
 
 template <typename T>

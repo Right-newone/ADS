@@ -10,4 +10,4 @@ target_sources("lab3"
   PRIVATE
     "main.cpp"
   PRIVATE FILE_SET "modules" TYPE CXX_MODULES FILES
-  "menu.cppm" "functions.cppm")
+  "menu.cppm" "functions.cppm" "classes.cppm")

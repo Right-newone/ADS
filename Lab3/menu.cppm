@@ -6,8 +6,10 @@ export int menu_f()
 {
     while (true)
     {
-        std::cout << "\n[1] Assignment demonstration" << std::endl;
-        std::cout << "[1] End session" << std::endl;
+        std::cout << "\n[1] Insertion sort demonstration" << std::endl;
+        std::cout << "[2] Shaker sort demonstration" << std::endl;
+        std::cout << "[3] Heap sort demonstration" << std::endl;
+        std::cout << "[4] End session" << std::endl;
 
         int choice = 0;
         std::cout << "\nEnter your choice: ";
@@ -15,7 +17,7 @@ export int menu_f()
 
         switch (choice)
         {
-        case 1:
+        case 4:
             std::cout << "End of the session";
             return 0;
         default:

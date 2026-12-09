@@ -4,5 +4,6 @@ import menu;
 
 int main()
 {
-    return 0;
+    int menu = menu_f();
+    return menu;
 }
