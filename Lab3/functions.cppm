@@ -111,3 +111,69 @@ stats shaker_sort(std::vector<int>& vec)
     return result;
 }
 
+void sift_down(std::vector<int>& vec, int heap_size, int root, stats& result)
+{
+    while (true)
+    {
+        int largest = root;
+        int right = 2 * root + 2;
+        int left = 2 * root + 1;
+
+        if (left < heap_size)
+        {
+            ++result.comparison_count;
+            if (vec[left] > vec[largest])
+            {
+                largest = left;
+            }
+        }
+
+        if (right < heap_size)
+        {
+            ++result.comparison_count;
+            if (vec[right] > vec[largest])
+            {
+                largest = right;
+            }
+        }
+
+        if (largest == root)
+        {
+            break;
+        }
+
+        int temp = vec[root];
+        vec[root] = vec[largest];
+        vec[largest] = temp;
+        result.copy_count += 3;
+        root = largest;
+    }
+}
+
+stats heap_sort(std::vector<int>& vec)
+{
+    stats result;
+    int n = static_cast<int>(vec.size());
+
+    if (n < 2)
+    {
+        return result;
+    };
+
+    for (int i = n / 2 - 1; i >= 0; --i)
+    {
+        sift_down(vec, n, i, result);
+    }
+
+    for (int i = n - 1; i > 0; --i)
+    {
+        int temp = vec[0];
+        vec[0] = vec[i];
+        vec[i] = temp;
+        result.copy_count += 3;
+
+        sift_down(vec, i, 0, result);
+    }
+
+    return result;
+}
