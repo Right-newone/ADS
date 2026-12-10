@@ -25,6 +25,9 @@ export int menu_f()
             shaker_sort_demo();
             break;
         case 3:
+            heap_sort_demo();
+            break;
+        case 4:
             std::cout << "End of the session";
             return 0;
         default:
