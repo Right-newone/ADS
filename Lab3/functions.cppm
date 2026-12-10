@@ -25,6 +25,28 @@ std::vector<std::vector<int>> gen_100_arrays(int count_arrays, int size)
     return all_arrays;
 }
 
+std::pair<double, double> calculate_average_stats(const std::vector<stats>& all_stats)
+{
+    if (all_stats.empty())
+    {
+        return { 0.0, 0.0 };
+    }
+
+    size_t total_comparisons = 0;
+    size_t total_copies = 0;
+
+    for (const auto& s : all_stats)
+    {
+        total_comparisons += s.comparison_count;
+        total_copies += s.copy_count;
+    }
+
+    double avg_comparisons = static_cast<double>(total_comparisons) / all_stats.size();
+    double avg_copies = static_cast<double>(total_copies) / all_stats.size();
+
+    return { avg_comparisons, avg_copies };
+}
+
 template <typename T>
 stats LinkedList<T>::insertion_sort()
 {
