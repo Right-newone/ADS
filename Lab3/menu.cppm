@@ -22,6 +22,9 @@ export int menu_f()
             insertion_sort_by_list();
             break;
         case 2:
+            shaker_sort_demo();
+            break;
+        case 3:
             std::cout << "End of the session";
             return 0;
         default:

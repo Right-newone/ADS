@@ -260,5 +260,25 @@ export void insertion_sort_by_list()
         std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
     }
 }
-template stats LinkedList<int>::insertion_sort();
-template LinkedList<int> vector_to_list<int>(const std::vector<int>&);
+
+export void shaker_sort_demo()
+{
+    std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
+    int num_arr = 100;
+
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> arrays = gen_100_arrays(num_arr, cur_size);
+        std::vector<stats> all_stats;
+        all_stats.reserve(num_arr);
+
+        for (auto& arr : arrays)
+        {
+            stats result = shaker_sort(arr);
+            all_stats.push_back(result);
+        }
+        auto [average, average_copy] = calculate_average_stats(all_stats);
+        std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
+    }
+}
+
