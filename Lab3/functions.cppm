@@ -47,6 +47,18 @@ std::pair<double, double> calculate_average_stats(const std::vector<stats>& all_
     return { avg_comparisons, avg_copies };
 }
 
+export template<typename T>
+LinkedList<T> vector_to_list(const std::vector<T>& vec)
+{
+    LinkedList<T> list;
+
+    for (const T& i : vec)
+    {
+        list.push_back(i);
+    }
+    return list;
+}
+
 template <typename T>
 stats LinkedList<T>::insertion_sort()
 {
@@ -65,7 +77,7 @@ stats LinkedList<T>::insertion_sort()
 
         Node<T>* position = cur->_prev;
 
-        while (position != _head)
+        while (position != nullptr)
         {
             ++result.comparison_count;
             if (position->_data <= cur->_data)
@@ -109,6 +121,7 @@ stats LinkedList<T>::insertion_sort()
                 }
                 position->_next = cur;
             }
+            result.copy_count += 3;
         }
         cur = next;
     }
@@ -123,7 +136,7 @@ stats shaker_sort(std::vector<int>& vec)
         return result;
     };
 
-    int right = vec.size() - 1;
+    int right = static_cast<int>(vec.size()) - 1;
     int left = 0;
     while (left < right)
     {
@@ -222,3 +235,30 @@ stats heap_sort(std::vector<int>& vec)
 
     return result;
 }
+
+export void insertion_sort_by_list()
+{
+    std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
+    int num_arr = 100;
+    
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> arrays = gen_100_arrays(num_arr, cur_size);
+        std::vector<stats> all_stats;
+        all_stats.reserve(num_arr);
+
+        for (auto& arr : arrays)
+        {
+            LinkedList<int> list = vector_to_list<int>(arr);
+            stats result = list.insertion_sort();
+
+            all_stats.push_back(result);
+        }
+
+        auto [average, average_copy] = calculate_average_stats(all_stats);
+
+        std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
+    }
+}
+template stats LinkedList<int>::insertion_sort();
+template LinkedList<int> vector_to_list<int>(const std::vector<int>&);
