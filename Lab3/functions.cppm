@@ -2,6 +2,29 @@ export module functions;
 import std;
 import classes;
 
+std::vector<std::vector<int>> gen_100_arrays(int count_arrays, int size)
+{
+    std::random_device seed;
+    std::mt19937 generator(seed());
+    std::uniform_int_distribution<int> dist(-100, 100);
+
+    std::vector<std::vector<int>> all_arrays;
+    all_arrays.reserve(count_arrays);
+
+    for (int i = 0; i < count_arrays; ++i)
+    {
+        std::vector<int> current_array;
+        current_array.reserve(size);
+
+        for (int j = 0; j < size; ++j)
+        {
+            current_array.push_back(dist(generator));
+        }
+        all_arrays.push_back(current_array);
+    }
+    return all_arrays;
+}
+
 template <typename T>
 stats LinkedList<T>::insertion_sort()
 {
