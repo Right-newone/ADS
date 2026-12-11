@@ -498,3 +498,90 @@ export void heap_sort_reversed_array()
         std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
     }
 }
+
+export void save_all_results_to_csv()
+{
+    std::ofstream file("C:\\ADS\\lab3\\results.csv");
+
+    if (!file.is_open())
+    {
+        std::cerr << "Ошибка: не удалось открыть файл для записи!\n";
+        return;
+    }
+
+    file << "Algorithm,ArrayType,Size,Comparisons,Copies\n";
+
+    std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
+    int num_arr = 100;
+
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> r_arrays = gen_100_arrays(num_arr, cur_size);
+        std::vector<std::vector<int>> s_arrays = gen_sorted_arrays(num_arr, cur_size);
+        std::vector<std::vector<int>> rev_arrays = gen_reverse_sorted_arrays(num_arr, cur_size);
+
+        std::vector<stats> r_stats, s_stats, rev_stats;
+
+        for (auto& arr : r_arrays) { LinkedList<int> l = vector_to_list<int>(arr); r_stats.push_back(l.insertion_sort()); }
+        for (auto& arr : s_arrays) { LinkedList<int> l = vector_to_list<int>(arr); s_stats.push_back(l.insertion_sort()); }
+        for (auto& arr : rev_arrays) { LinkedList<int> l = vector_to_list<int>(arr); rev_stats.push_back(l.insertion_sort()); }
+
+        auto [rc, rcop] = calculate_average_stats(r_stats);
+        auto [sc, scop] = calculate_average_stats(s_stats);
+        auto [rvc, rvcop] = calculate_average_stats(rev_stats);
+
+        file << "Insertion,Random," << cur_size << "," << rc << "," << rcop << "\n";
+        file << "Insertion,Sorted," << cur_size << "," << sc << "," << scop << "\n";
+        file << "Insertion,Reverse," << cur_size << "," << rvc << "," << rvcop << "\n";
+
+        std::cout << "Insertion size " << cur_size << " done.\n";
+    }
+
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> r_arrays = gen_100_arrays(num_arr, cur_size);
+        std::vector<std::vector<int>> s_arrays = gen_sorted_arrays(num_arr, cur_size);
+        std::vector<std::vector<int>> rev_arrays = gen_reverse_sorted_arrays(num_arr, cur_size);
+
+        std::vector<stats> r_stats, s_stats, rev_stats;
+
+        for (auto& arr : r_arrays) { std::vector<int> c = arr; r_stats.push_back(shaker_sort(c)); }
+        for (auto& arr : s_arrays) { std::vector<int> c = arr; s_stats.push_back(shaker_sort(c)); }
+        for (auto& arr : rev_arrays) { std::vector<int> c = arr; rev_stats.push_back(shaker_sort(c)); }
+
+        auto [rc, rcop] = calculate_average_stats(r_stats);
+        auto [sc, scop] = calculate_average_stats(s_stats);
+        auto [rvc, rvcop] = calculate_average_stats(rev_stats);
+
+        file << "Shaker,Random," << cur_size << "," << rc << "," << rcop << "\n";
+        file << "Shaker,Sorted," << cur_size << "," << sc << "," << scop << "\n";
+        file << "Shaker,Reverse," << cur_size << "," << rvc << "," << rvcop << "\n";
+
+        std::cout << "Shaker size " << cur_size << " done.\n";
+    }
+
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> r_arrays = gen_100_arrays(num_arr, cur_size);
+        std::vector<std::vector<int>> s_arrays = gen_sorted_arrays(num_arr, cur_size);
+        std::vector<std::vector<int>> rev_arrays = gen_reverse_sorted_arrays(num_arr, cur_size);
+
+        std::vector<stats> r_stats, s_stats, rev_stats;
+
+        for (auto& arr : r_arrays) { std::vector<int> c = arr; r_stats.push_back(heap_sort(c)); }
+        for (auto& arr : s_arrays) { std::vector<int> c = arr; s_stats.push_back(heap_sort(c)); }
+        for (auto& arr : rev_arrays) { std::vector<int> c = arr; rev_stats.push_back(heap_sort(c)); }
+
+        auto [rc, rcop] = calculate_average_stats(r_stats);
+        auto [sc, scop] = calculate_average_stats(s_stats);
+        auto [rvc, rvcop] = calculate_average_stats(rev_stats);
+
+        file << "Heap,Random," << cur_size << "," << rc << "," << rcop << "\n";
+        file << "Heap,Sorted," << cur_size << "," << sc << "," << scop << "\n";
+        file << "Heap,Reverse," << cur_size << "," << rvc << "," << rvcop << "\n";
+
+        std::cout << "Heap size " << cur_size << " done.\n";
+    }
+
+    file.close();
+}

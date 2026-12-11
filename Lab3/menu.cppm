@@ -16,7 +16,8 @@ export int menu_f()
         std::cout << "[7] Heap sort demonstration" << std::endl;
         std::cout << "[8] Heap sort in sorted array demonstration" << std::endl;
         std::cout << "[9] Heap sort in reversed sorted array demonstration" << std::endl;
-        std::cout << "[10] End session" << std::endl;
+        std::cout << "[10] Saving all the results into a file" << std::endl;
+        std::cout << "[11] End session" << std::endl;
 
         int choice = 0;
         std::cout << "\nEnter your choice: ";
@@ -52,10 +53,13 @@ export int menu_f()
             heap_sort_reversed_array();
             break;
         case 10:
+            save_all_results_to_csv();
+            break;
+        case 11:
             std::cout << "End of the session";
             return 0;
         default:
-            std::cout << "Wrong choice, try again from [1-10]" << std::endl;
+            std::cout << "Wrong choice, try again from [1-11]" << std::endl;
             break;
         }
     }
