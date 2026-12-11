@@ -8,9 +8,15 @@ export int menu_f()
     while (true)
     {
         std::cout << "\n[1] Insertion sort demonstration" << std::endl;
-        std::cout << "[2] Shaker sort demonstration" << std::endl;
-        std::cout << "[3] Heap sort demonstration" << std::endl;
-        std::cout << "[4] End session" << std::endl;
+        std::cout << "[2] Insertion sort in sorted array demonstration" << std::endl;
+        std::cout << "[3] Insertion sort in reversed sorted array demonstration" << std::endl;
+        std::cout << "[4] Shaker sort demonstration" << std::endl;
+        std::cout << "[5] Shaker sort in sorted array demonstration" << std::endl;
+        std::cout << "[6] Shaker sort in reversed sorted array demonstration" << std::endl;
+        std::cout << "[7] Heap sort demonstration" << std::endl;
+        std::cout << "[8] Heap sort in sorted array demonstration" << std::endl;
+        std::cout << "[9] Heap sort in reversed sorted array demonstration" << std::endl;
+        std::cout << "[10] End session" << std::endl;
 
         int choice = 0;
         std::cout << "\nEnter your choice: ";
@@ -22,16 +28,34 @@ export int menu_f()
             insertion_sort_by_list();
             break;
         case 2:
-            shaker_sort_demo();
+            insertion_sort_by_good_list();
             break;
         case 3:
-            heap_sort_demo();
+            insertion_sort_reversed_list();
             break;
         case 4:
+            shaker_sort_demo();
+            break;
+        case 5:
+            shaker_sort_sorted_array();
+            break;
+        case 6:
+            shaker_sort_reversed_array();
+            break;
+        case 7:
+            heap_sort_demo();
+            break;
+        case 8:
+            heap_sort_sorted_array();
+            break;
+        case 9:
+            heap_sort_reversed_array();
+            break;
+        case 10:
             std::cout << "End of the session";
             return 0;
         default:
-            std::cout << "Wrong choice, try again from [1-2]" << std::endl;
+            std::cout << "Wrong choice, try again from [1-10]" << std::endl;
             break;
         }
     }

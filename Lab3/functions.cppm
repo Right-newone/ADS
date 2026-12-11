@@ -25,6 +25,44 @@ std::vector<std::vector<int>> gen_100_arrays(int count_arrays, int size)
     return all_arrays;
 }
 
+std::vector<std::vector<int>> gen_sorted_arrays(int count_arrays, int size)
+{
+    std::vector<std::vector<int>> all_arrays;
+    all_arrays.reserve(count_arrays);
+
+    for (int i = 0; i < count_arrays; ++i)
+    {
+        std::vector<int> current_array;
+        current_array.reserve(size);
+
+        for (int j = 0; j < size; ++j)
+        {
+            current_array.push_back(j);
+        }
+        all_arrays.push_back(current_array);
+    }
+    return all_arrays;
+}
+
+std::vector<std::vector<int>> gen_reverse_sorted_arrays(int count_arrays, int size)
+{
+    std::vector<std::vector<int>> all_arrays;
+    all_arrays.reserve(count_arrays);
+
+    for (int i = 0; i < count_arrays; ++i)
+    {
+        std::vector<int> current_array;
+        current_array.reserve(size);
+
+        for (int j = size; j > 0; --j)
+        {
+            current_array.push_back(j);
+        }
+        all_arrays.push_back(current_array);
+    }
+    return all_arrays;
+}
+
 std::pair<double, double> calculate_average_stats(const std::vector<stats>& all_stats)
 {
     if (all_stats.empty())
@@ -262,6 +300,59 @@ export void insertion_sort_by_list()
     }
 }
 
+export void insertion_sort_by_good_list()
+{
+    std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
+    int num_arr = 100;
+    std::cout << "--- Best Case ---\n";
+    std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
+
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> arrays = gen_sorted_arrays(num_arr, cur_size);
+        std::vector<stats> all_stats;
+        all_stats.reserve(num_arr);
+
+        for (auto& arr : arrays)
+        {
+            LinkedList<int> list = vector_to_list<int>(arr);
+            stats result = list.insertion_sort();
+
+            all_stats.push_back(result);
+        }
+
+        auto [average, average_copy] = calculate_average_stats(all_stats);
+
+        std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
+    }
+}
+
+export void insertion_sort_reversed_list()
+{
+    std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
+    int num_arr = 100;
+    std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
+
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> arrays = gen_reverse_sorted_arrays(num_arr, cur_size);
+        std::vector<stats> all_stats;
+        all_stats.reserve(num_arr);
+
+        for (auto& arr : arrays)
+        {
+            LinkedList<int> list = vector_to_list<int>(arr);
+            stats result = list.insertion_sort();
+
+            all_stats.push_back(result);
+        }
+
+        auto [average, average_copy] = calculate_average_stats(all_stats);
+
+        std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
+    }
+}
+
 export void shaker_sort_demo()
 {
     std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
@@ -271,6 +362,55 @@ export void shaker_sort_demo()
     for (int cur_size : sizes)
     {
         std::vector<std::vector<int>> arrays = gen_100_arrays(num_arr, cur_size);
+        std::vector<stats> all_stats;
+        all_stats.reserve(num_arr);
+
+        for (auto& arr : arrays)
+        {
+            stats result = shaker_sort(arr);
+            all_stats.push_back(result);
+        }
+        auto [average, average_copy] = calculate_average_stats(all_stats);
+        std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
+    }
+}
+
+export void shaker_sort_sorted_array()
+{
+    std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
+    int num_arr = 100;
+    std::cout << "--- Best Case ---\n";
+    std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
+
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> arrays = gen_sorted_arrays(num_arr, cur_size);
+        std::vector<stats> all_stats;
+        all_stats.reserve(num_arr);
+
+        for (auto& arr : arrays)
+        {
+            std::vector<int> arr_copy = arr;
+            stats result = shaker_sort(arr_copy);
+
+            all_stats.push_back(result);
+        }
+
+        auto [average, average_copy] = calculate_average_stats(all_stats);
+
+        std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
+    }
+}
+
+export void shaker_sort_reversed_array()
+{
+    std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
+    int num_arr = 100;
+    std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
+
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> arrays = gen_reverse_sorted_arrays(num_arr, cur_size);
         std::vector<stats> all_stats;
         all_stats.reserve(num_arr);
 
@@ -301,6 +441,60 @@ export void heap_sort_demo()
             all_stats.push_back(result);
         }
         auto [average, average_copy] = calculate_average_stats(all_stats);
+        std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
+    }
+}
+
+export void heap_sort_sorted_array()
+{
+    std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
+    int num_arr = 100;
+    std::cout << "--- Best Case ---\n";
+    std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
+
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> arrays = gen_sorted_arrays(num_arr, cur_size);
+        std::vector<stats> all_stats;
+        all_stats.reserve(num_arr);
+
+        for (auto& arr : arrays)
+        {
+            std::vector<int> arr_copy = arr;
+            stats result = heap_sort(arr_copy);
+
+            all_stats.push_back(result);
+        }
+
+        auto [average, average_copy] = calculate_average_stats(all_stats);
+
+        std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
+    }
+}
+
+export void heap_sort_reversed_array()
+{
+    std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
+    int num_arr = 100;
+    std::cout << "--- Best Case ---\n";
+    std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
+
+    for (int cur_size : sizes)
+    {
+        std::vector<std::vector<int>> arrays = gen_reverse_sorted_arrays(num_arr, cur_size);
+        std::vector<stats> all_stats;
+        all_stats.reserve(num_arr);
+
+        for (auto& arr : arrays)
+        {
+            std::vector<int> arr_copy = arr;
+            stats result = heap_sort(arr_copy);
+
+            all_stats.push_back(result);
+        }
+
+        auto [average, average_copy] = calculate_average_stats(all_stats);
+
         std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
     }
 }
