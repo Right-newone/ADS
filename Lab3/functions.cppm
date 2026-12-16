@@ -198,7 +198,6 @@ stats heap_sort(std::vector<int>& vec)
 export void insertion_sort_by_list()
 {
     std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
-    std::cout << "--- Normal Case ---\n";
     std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
     int num_arr = 100;
     for (int cur_size : sizes)
@@ -222,7 +221,6 @@ export void insertion_sort_by_good_list()
 {
     std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
     int num_arr = 100;
-    std::cout << "--- Best Case ---\n";
     std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
 
     for (int cur_size : sizes)
@@ -246,7 +244,6 @@ export void insertion_sort_reversed_list()
 {
     std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
     int num_arr = 100;
-    std::cout << "--- Worst Case ---\n";
     std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
 
     for (int cur_size : sizes)
@@ -270,7 +267,6 @@ export void shaker_sort_demo()
 {
     std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
     int num_arr = 100;
-    std::cout << "--- Normal Case ---\n";
     std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
 
     for (int cur_size : sizes)
@@ -293,7 +289,6 @@ export void shaker_sort_sorted_array()
 {
     std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
     int num_arr = 100;
-    std::cout << "--- Best Case ---\n";
     std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
 
     for (int cur_size : sizes)
@@ -304,8 +299,7 @@ export void shaker_sort_sorted_array()
 
         for (auto& arr : arrays)
         {
-            std::vector<int> arr_copy = arr;
-            stats result = shaker_sort(arr_copy);
+            stats result = shaker_sort(arr);
 
             all_stats.push_back(result);
         }
@@ -320,7 +314,6 @@ export void shaker_sort_reversed_array()
 {
     std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
     int num_arr = 100;
-    std::cout << "--- Worst Case ---\n";
     std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
 
     for (int cur_size : sizes)
@@ -332,6 +325,7 @@ export void shaker_sort_reversed_array()
         for (auto& arr : arrays)
         {
             stats result = shaker_sort(arr);
+
             all_stats.push_back(result);
         }
         auto [average, average_copy] = calculate_average_stats(all_stats);
@@ -343,7 +337,6 @@ export void heap_sort_demo()
 {
     std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
     int num_arr = 100;
-    std::cout << "--- Normal Case ---\n";
     std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
     for (auto& cur_size : sizes)
     {
@@ -354,6 +347,7 @@ export void heap_sort_demo()
         for (auto& arr : arrays)
         {
             stats result = heap_sort(arr);
+
             all_stats.push_back(result);
         }
         auto [average, average_copy] = calculate_average_stats(all_stats);
@@ -365,7 +359,6 @@ export void heap_sort_sorted_array()
 {
     std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
     int num_arr = 100;
-    std::cout << "--- Best Case ---\n";
     std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
 
     for (int cur_size : sizes)
@@ -376,8 +369,7 @@ export void heap_sort_sorted_array()
 
         for (auto& arr : arrays)
         {
-            std::vector<int> arr_copy = arr;
-            stats result = heap_sort(arr_copy);
+            stats result = heap_sort(arr);
 
             all_stats.push_back(result);
         }
@@ -392,7 +384,6 @@ export void heap_sort_reversed_array()
 {
     std::vector<int> sizes = { 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000 };
     int num_arr = 100;
-    std::cout << "--- Worst Case ---\n";
     std::cout << std::left << std::setw(10) << "Cur_size" << std::setw(20) << "Average" << std::setw(20) << "Average_copy" << "\n";
 
     for (int cur_size : sizes)
@@ -403,8 +394,7 @@ export void heap_sort_reversed_array()
 
         for (auto& arr : arrays)
         {
-            std::vector<int> arr_copy = arr;
-            stats result = heap_sort(arr_copy);
+            stats result = heap_sort(arr);
 
             all_stats.push_back(result);
         }
