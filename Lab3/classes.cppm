@@ -284,6 +284,93 @@ public:
     stats insertion_sort();
 };
 
+template<typename T>
+stats LinkedList<T>::insertion_sort()
+{
+    stats result;
+
+    if (_head == nullptr || _head->_next == nullptr)
+    {
+        return result;
+    }
+
+    Node<T>* cur = _head->_next;
+
+    while (cur != nullptr)
+    {
+        Node<T>* next = cur->_next;
+
+        Node<T>* position = cur->_prev;
+
+        while (position != nullptr)
+        {
+            ++result.comparison_count;
+            if (position->_data <= cur->_data)
+            {
+                break;
+            }
+
+            position = position->_prev;
+        }
+
+        if (position != cur->_prev)
+        {
+            cur->_prev->_next = cur->_next;
+            if (cur->_next != nullptr)
+            {
+                cur->_next->_prev = cur->_prev;
+            }
+            else
+            {
+                _tail = cur->_prev;
+            }
+
+            cur->_prev = position;
+
+            if (position == nullptr)
+            {
+                cur->_next = _head;
+                _head->_prev = cur;
+                _head = cur;
+            }
+            else
+            {
+                cur->_next = position->_next;
+                if (position->_next != nullptr)
+                {
+                    position->_next->_prev = cur;
+                }
+                else
+                {
+                    _tail = cur;
+                }
+                position->_next = cur;
+            }
+            result.copy_count += 3;
+        }
+        cur = next;
+    }
+    return result;
+}
+
+export template<typename T>
+LinkedList<T> vector_to_list(const std::vector<T>& vec)
+{
+    LinkedList<T> list;
+
+    for (const T& i : vec)
+    {
+        list.push_back(i);
+    }
+    return list;
+}
+
+export stats insertion_sort(std::vector<int>& vec)
+{
+    LinkedList<int> list = vector_to_list(vec);
+    return list.insertion_sort();
+}
+
 template <typename T>
 LinkedList<T>& LinkedList<T>::push_tail(const LinkedList<T>& other)
 {
