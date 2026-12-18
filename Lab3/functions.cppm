@@ -2,7 +2,7 @@ export module functions;
 import std;
 import classes;
 
-std::vector<std::vector<int>> gen_100_arrays(int size)
+std::vector<std::vector<int>> gen_100_arrays(const int& size)
 {
     std::mt19937 generator(42);
     std::uniform_int_distribution<int> dist(-100, 100);
@@ -24,44 +24,26 @@ std::vector<std::vector<int>> gen_100_arrays(int size)
     return all_arrays;
 }
 
-std::vector<std::vector<int>> gen_sorted_arrays(int size)
+std::vector<int> gen_sorted_arrays(const int& size)
 {
-    int count_arrays = 100;
-    std::vector<std::vector<int>> all_arrays;
-    all_arrays.reserve(count_arrays);
-
-    for (int i = 0; i < count_arrays; ++i)
+    std::vector<int> sorted;
+    sorted.reserve(size);
+    for (int i = 0; i < size; ++i)
     {
-        std::vector<int> current_array;
-        current_array.reserve(size);
-
-        for (int j = 0; j < size; ++j)
-        {
-            current_array.push_back(j);
-        }
-        all_arrays.push_back(current_array);
+        sorted.push_back(i);
     }
-    return all_arrays;
+    return sorted;
 }
 
-std::vector<std::vector<int>> gen_reverse_sorted_arrays(int size)
+std::vector<int> gen_reverse_sorted_arrays(const int& size)
 {
-    int count_arrays = 100;
-    std::vector<std::vector<int>> all_arrays;
-    all_arrays.reserve(count_arrays);
-
-    for (int i = 0; i < count_arrays; ++i)
+    std::vector<int> reversed;
+    reversed.reserve(size);
+    for (int i = size - 1; i >= 0; --i)
     {
-        std::vector<int> current_array;
-        current_array.reserve(size);
-
-        for (int j = size; j > 0; --j)
-        {
-            current_array.push_back(j);
-        }
-        all_arrays.push_back(current_array);
+        reversed.push_back(i);
     }
-    return all_arrays;
+    return reversed;
 }
 
 std::pair<double, double> calculate_average_stats(const std::vector<stats>& all_stats)
@@ -96,8 +78,11 @@ stats shaker_sort(std::vector<int>& vec)
 
     int right = static_cast<int>(vec.size()) - 1;
     int left = 0;
+    
+
     while (left < right)
     {
+        bool flag = false;
         for (int i = left; i < right; ++i)
         {
             ++result.comparison_count;
@@ -107,6 +92,7 @@ stats shaker_sort(std::vector<int>& vec)
                 vec[i] = vec[i + 1];
                 vec[i + 1] = tmp;
                 result.copy_count += 3;
+                flag = true;
             }
         }
         --right;
@@ -120,6 +106,7 @@ stats shaker_sort(std::vector<int>& vec)
                 vec[i - 1] = vec[i];
                 vec[i] = tmp;
                 result.copy_count += 3;
+                flag = true;
             }
         }
         ++left;
@@ -225,14 +212,13 @@ export void insertion_sort_by_good_list()
 
     for (int cur_size : sizes)
     {
-        std::vector<std::vector<int>> arrays = gen_sorted_arrays(cur_size);
+        std::vector<int> arrays = gen_sorted_arrays(cur_size);
         std::vector<stats> all_stats;
         all_stats.reserve(num_arr);
 
-        for (auto& arr : arrays)
-        {
-            all_stats.push_back(insertion_sort(arr));
-        }
+        stats result = insertion_sort(arrays);
+
+        all_stats.push_back(result);
 
         auto [average, average_copy] = calculate_average_stats(all_stats);
 
@@ -248,14 +234,13 @@ export void insertion_sort_reversed_list()
 
     for (int cur_size : sizes)
     {
-        std::vector<std::vector<int>> arrays = gen_reverse_sorted_arrays(cur_size);
+        std::vector<int> arrays = gen_reverse_sorted_arrays(cur_size);
         std::vector<stats> all_stats;
         all_stats.reserve(num_arr);
 
-        for (auto& arr : arrays)
-        {
-            all_stats.push_back(insertion_sort(arr));
-        }
+        stats result = insertion_sort(arrays);
+
+        all_stats.push_back(result);
 
         auto [average, average_copy] = calculate_average_stats(all_stats);
 
@@ -293,16 +278,13 @@ export void shaker_sort_sorted_array()
 
     for (int cur_size : sizes)
     {
-        std::vector<std::vector<int>> arrays = gen_sorted_arrays(cur_size);
+        std::vector<int> arrays = gen_sorted_arrays(cur_size);
         std::vector<stats> all_stats;
         all_stats.reserve(num_arr);
 
-        for (auto& arr : arrays)
-        {
-            stats result = shaker_sort(arr);
+        stats result = shaker_sort(arrays);
 
-            all_stats.push_back(result);
-        }
+        all_stats.push_back(result);
 
         auto [average, average_copy] = calculate_average_stats(all_stats);
 
@@ -318,17 +300,16 @@ export void shaker_sort_reversed_array()
 
     for (int cur_size : sizes)
     {
-        std::vector<std::vector<int>> arrays = gen_reverse_sorted_arrays(cur_size);
+        std::vector<int> arrays = gen_reverse_sorted_arrays(cur_size);
         std::vector<stats> all_stats;
         all_stats.reserve(num_arr);
 
-        for (auto& arr : arrays)
-        {
-            stats result = shaker_sort(arr);
+        stats result = shaker_sort(arrays);
 
-            all_stats.push_back(result);
-        }
+        all_stats.push_back(result);
+
         auto [average, average_copy] = calculate_average_stats(all_stats);
+
         std::cout << std::left << std::setw(10) << cur_size << std::setw(20) << average << std::setw(20) << average_copy << "\n";
     }
 }
@@ -363,16 +344,13 @@ export void heap_sort_sorted_array()
 
     for (int cur_size : sizes)
     {
-        std::vector<std::vector<int>> arrays = gen_sorted_arrays(cur_size);
+        std::vector<int> arrays = gen_sorted_arrays(cur_size);
         std::vector<stats> all_stats;
         all_stats.reserve(num_arr);
 
-        for (auto& arr : arrays)
-        {
-            stats result = heap_sort(arr);
+        stats result = heap_sort(arrays);
 
-            all_stats.push_back(result);
-        }
+        all_stats.push_back(result);
 
         auto [average, average_copy] = calculate_average_stats(all_stats);
 
@@ -388,16 +366,13 @@ export void heap_sort_reversed_array()
 
     for (int cur_size : sizes)
     {
-        std::vector<std::vector<int>> arrays = gen_reverse_sorted_arrays(cur_size);
+        std::vector<int> arrays = gen_reverse_sorted_arrays(cur_size);
         std::vector<stats> all_stats;
         all_stats.reserve(num_arr);
 
-        for (auto& arr : arrays)
-        {
-            stats result = heap_sort(arr);
+        stats result = heap_sort(arrays);
 
-            all_stats.push_back(result);
-        }
+        all_stats.push_back(result);
 
         auto [average, average_copy] = calculate_average_stats(all_stats);
 
@@ -422,14 +397,26 @@ export void save_all_results_to_csv()
     for (int cur_size : sizes)
     {
         std::vector<std::vector<int>> r_arrays = gen_100_arrays(cur_size);
-        std::vector<std::vector<int>> s_arrays = gen_sorted_arrays(cur_size);
-        std::vector<std::vector<int>> rev_arrays = gen_reverse_sorted_arrays(cur_size);
+        std::vector<int> s_array = gen_sorted_arrays(cur_size);
+        std::vector<int> rev_array = gen_reverse_sorted_arrays(cur_size);
 
         std::vector<stats> r_stats, s_stats, rev_stats;
 
-        for (auto& arr : r_arrays) { LinkedList<int> l = vector_to_list<int>(arr); r_stats.push_back(l.insertion_sort()); }
-        for (auto& arr : s_arrays) { LinkedList<int> l = vector_to_list<int>(arr); s_stats.push_back(l.insertion_sort()); }
-        for (auto& arr : rev_arrays) { LinkedList<int> l = vector_to_list<int>(arr); rev_stats.push_back(l.insertion_sort()); }
+        for (auto& arr : r_arrays)
+        {
+            LinkedList<int> l = vector_to_list<int>(arr);
+            r_stats.push_back(l.insertion_sort());
+        }
+
+        {
+            LinkedList<int> l_sorted = vector_to_list<int>(s_array);
+            s_stats.push_back(l_sorted.insertion_sort());
+        }
+
+        {
+            LinkedList<int> l_rev = vector_to_list<int>(rev_array);
+            rev_stats.push_back(l_rev.insertion_sort());
+        }
 
         auto [rc, rcop] = calculate_average_stats(r_stats);
         auto [sc, scop] = calculate_average_stats(s_stats);
@@ -445,14 +432,26 @@ export void save_all_results_to_csv()
     for (int cur_size : sizes)
     {
         std::vector<std::vector<int>> r_arrays = gen_100_arrays(cur_size);
-        std::vector<std::vector<int>> s_arrays = gen_sorted_arrays(cur_size);
-        std::vector<std::vector<int>> rev_arrays = gen_reverse_sorted_arrays(cur_size);
+        std::vector<int> s_array = gen_sorted_arrays(cur_size);
+        std::vector<int> rev_array = gen_reverse_sorted_arrays(cur_size);
 
         std::vector<stats> r_stats, s_stats, rev_stats;
 
-        for (auto& arr : r_arrays) { std::vector<int> c = arr; r_stats.push_back(shaker_sort(c)); }
-        for (auto& arr : s_arrays) { std::vector<int> c = arr; s_stats.push_back(shaker_sort(c)); }
-        for (auto& arr : rev_arrays) { std::vector<int> c = arr; rev_stats.push_back(shaker_sort(c)); }
+        for (auto& arr : r_arrays)
+        {
+            std::vector<int> c = arr;
+            r_stats.push_back(shaker_sort(c));
+        }
+
+        {
+            std::vector<int> c = s_array;
+            s_stats.push_back(shaker_sort(c));
+        }
+
+        {
+            std::vector<int> c = rev_array;
+            rev_stats.push_back(shaker_sort(c));
+        }
 
         auto [rc, rcop] = calculate_average_stats(r_stats);
         auto [sc, scop] = calculate_average_stats(s_stats);
@@ -468,14 +467,26 @@ export void save_all_results_to_csv()
     for (int cur_size : sizes)
     {
         std::vector<std::vector<int>> r_arrays = gen_100_arrays(cur_size);
-        std::vector<std::vector<int>> s_arrays = gen_sorted_arrays(cur_size);
-        std::vector<std::vector<int>> rev_arrays = gen_reverse_sorted_arrays(cur_size);
+        std::vector<int> s_array = gen_sorted_arrays(cur_size);
+        std::vector<int> rev_array = gen_reverse_sorted_arrays(cur_size);
 
         std::vector<stats> r_stats, s_stats, rev_stats;
 
-        for (auto& arr : r_arrays) { std::vector<int> c = arr; r_stats.push_back(heap_sort(c)); }
-        for (auto& arr : s_arrays) { std::vector<int> c = arr; s_stats.push_back(heap_sort(c)); }
-        for (auto& arr : rev_arrays) { std::vector<int> c = arr; rev_stats.push_back(heap_sort(c)); }
+        for (auto& arr : r_arrays)
+        {
+            std::vector<int> c = arr;
+            r_stats.push_back(heap_sort(c));
+        }
+
+        {
+            std::vector<int> c = s_array;
+            s_stats.push_back(heap_sort(c));
+        }
+
+        {
+            std::vector<int> c = rev_array;
+            rev_stats.push_back(heap_sort(c));
+        }
 
         auto [rc, rcop] = calculate_average_stats(r_stats);
         auto [sc, scop] = calculate_average_stats(s_stats);
